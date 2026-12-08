@@ -1,0 +1,911 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Dearest Devs 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle, #321052, #10051f 75%);
+    color: #f3e5ff;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(#d8a4ff55 1px, transparent 1px);
+    background-size: 35px 35px;
+    opacity: 0.3;
+}
+
+/* Floating hearts */
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    color: #c77dff;
+    z-index: 20;
+    pointer-events: none;
+    text-shadow: 0 0 15px #a855f7;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Heading */
+
+.heading {
+    text-align: center;
+    padding: 35px 15px 10px;
+}
+
+.heading h1 {
+    color: #e9c5ff;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3rem, 7vw, 5rem);
+    text-shadow: 0 0 20px #a855f7;
+}
+
+.heading p {
+    color: #d8b4fe;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+}
+
+/* Book */
+
+.book-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px 10px;
+    perspective: 2200px;
+}
+
+.book {
+    position: relative;
+    width: min(850px, 92vw);
+    height: min(690px, 72vh);
+    min-height: 520px;
+    transform-style: preserve-3d;
+}
+
+.page {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #321052, #1b0b2e 70%, #260b40);
+    border: 1px solid #b66bff;
+    border-radius: 8px 18px 18px 8px;
+    box-shadow: 0 0 25px #581c87, inset 8px 0 15px #0c0316;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1.1s cubic-bezier(.65, 0, .35, 1);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+    overflow-y: auto;
+    padding: 35px;
+}
+
+.page::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 12px;
+    background: linear-gradient(90deg, #0c0316, #8b3bc0, transparent);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.page.turned {
+    transform: rotateY(-180deg);
+}
+
+.page-content {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.page h2 {
+    font-family: 'Great Vibes', cursive;
+    color: #e2b8ff;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    text-shadow: 0 0 15px #9333cc;
+    margin-bottom: 25px;
+}
+
+.page p {
+    max-width: 650px;
+    line-height: 2;
+    margin: 10px auto;
+    color: #f0e0ff;
+    font-size: 0.95rem;
+}
+
+.cover {
+    background: linear-gradient(145deg, #4c1675, #160724 75%);
+    border: 2px solid #d8a4ff;
+}
+
+.cover h2 {
+    font-size: clamp(3.5rem, 9vw, 6rem);
+}
+
+.cover .small {
+    color: #d8a4ff;
+    letter-spacing: 3px;
+    font-size: 0.85rem;
+}
+
+.decor {
+    font-size: 45px;
+    margin: 20px;
+}
+
+/* Photos */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 580px;
+    margin-top: 25px;
+}
+
+.photo {
+    background: #210b37;
+    border: 1px solid #b66bff;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 0 15px #581c87;
+    transition: 0.3s;
+}
+
+.photo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #c084fc;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.photo span {
+    display: block;
+    padding: 9px 3px 3px;
+    font-size: 0.8rem;
+    color: #e9c5ff;
+}
+
+/* Stacked photo booth */
+
+.photo-stack {
+    position: relative;
+    width: min(100%, 250px);
+    height: 225px;
+    margin: 15px auto 5px;
+    cursor: pointer;
+    perspective: 1000px;
+    isolation: isolate;
+}
+
+.photo-stack img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    padding: 8px 8px 34px;
+    background: #f8efff;
+    border: 1px solid #d8a4ff;
+    border-radius: 8px;
+    box-shadow: 0 8px 22px #080012aa;
+    transition: transform 0.55s ease, opacity 0.55s ease;
+}
+
+.photo-stack img:nth-child(1) {
+    z-index: 5;
+    transform: rotate(-2deg);
+}
+
+.photo-stack img:nth-child(2) {
+    z-index: 4;
+    transform: rotate(5deg) translate(7px, 3px);
+}
+
+.photo-stack img:nth-child(3) {
+    z-index: 3;
+    transform: rotate(-7deg) translate(-7px, 5px);
+}
+
+.photo-stack img:nth-child(4) {
+    z-index: 2;
+    transform: rotate(9deg) translate(10px, 8px);
+}
+
+.photo-stack img:nth-child(5) {
+    z-index: 1;
+    transform: rotate(-11deg) translate(-10px, 9px);
+}
+
+.photo-stack:hover img:nth-child(1) {
+    transform: rotate(0deg) translateY(-5px) scale(1.02);
+}
+
+.photo-stack .stack-caption {
+    position: absolute;
+    z-index: 7;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    color: #e9c5ff;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.photo-stack .stack-hint {
+    position: absolute;
+    z-index: 8;
+    right: 0;
+    bottom: -9px;
+    color: #d8a4ff;
+    font-size: 0.68rem;
+}
+
+.photo-stack img.fly-away {
+    transform: translate(115%, -25%) rotate(25deg) scale(0.8);
+    opacity: 0;
+}
+
+/* Letter */
+
+.letter {
+    max-width: 650px;
+    text-align: left;
+    padding: 25px;
+    background: #180829;
+    border: 1px solid #a855f7;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #581c87;
+}
+
+.letter p {
+    margin-bottom: 14px;
+}
+
+.signature {
+    text-align: right;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    color: #d8a4ff;
+    margin-top: 20px;
+}
+
+/* Controls */
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px 15px 45px;
+}
+
+.controls button {
+    border: 1px solid #d8a4ff;
+    background: linear-gradient(135deg, #9333cc, #581c87);
+    color: white;
+    padding: 13px 24px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 0 15px #9333cc;
+    transition: 0.3s;
+}
+
+.controls button:hover:not(:disabled) {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #d8a4ff;
+}
+
+.controls button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+#pageNumber {
+    color: #e9c5ff;
+    font-size: 0.9rem;
+}
+
+.footer {
+    text-align: center;
+    color: #c084fc;
+    padding: 20px;
+    font-size: 0.85rem;
+}
+
+.surprise-btn {
+    margin-top: 25px;
+    background: #9333cc;
+    color: white;
+    border: 1px solid #e9c5ff;
+    padding: 13px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 0 15px #a855f7;
+}
+
+#surpriseMessage {
+    display: none;
+    margin-top: 25px;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 600px) {
+    .book {
+        height: 75vh;
+        min-height: 570px;
+    }
+
+    .page {
+        padding: 25px 18px;
+    }
+
+    .photo img {
+        height: 130px;
+    }
+
+    .photo-stack {
+        width: min(100%, 220px);
+        height: 210px;
+    }
+
+    .photo-stack img {
+        height: 175px;
+    }
+
+    .page p {
+        font-size: 0.85rem;
+    }
+
+    .gallery {
+        gap: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heading">
+    <h1>Our Little Storybook</h1>
+    <p>A BOOK FULL OF MEMORIES · MADE WITH LOVE 💜</p>
+</div>
+
+<div class="book-area">
+<div class="book" id="book">
+
+    <!-- PAGE 1: COVER -->
+
+    <div class="page cover">
+        <div class="page-content">
+            <p class="small">A SPECIAL BOOK FOR</p>
+            <div class="decor">💜 ✨ 💜</div>
+            <h2>Devs</h2>
+            <p>
+                A little journey through childhood,
+                laughter, silly fights and sisterhood.
+            </p>
+            <p class="small">TURN THE PAGE TO BEGIN</p>
+            <div class="decor">♡</div>
+        </div>
+    </div>
+
+    <!-- PAGE 2: INTRODUCTION -->
+
+    <div class="page">
+        <div class="page-content">
+            <h2>Dear Devs...</h2>
+            <div class="decor">🌷</div>
+            <p>
+                Today isn't just another birthday.
+                It's a chance for me to celebrate someone
+                who has been part of my story from the very beginning.
+            </p>
+            <p>
+                So I made this little book.
+                No boring speeches, just memories,
+                some teasing and a little bit of love.
+            </p>
+            <p>Ready? Let's turn back time!</p>
+        </div>
+    </div>
+
+    <!-- PAGE 3: CHILDHOOD -->
+
+    <div class="page">
+        <div class="page-content">
+            <h2>Back When We Were Little</h2>
+            <p>
+                Before all the responsibilities and busy days,
+                there were tiny versions of us making
+                the simplest moments unforgettable.
+            </p>
+            <p>
+                Childhood really did fly by.
+                If I could revisit one chapter of life,
+                those days would be somewhere at the top.
+            </p>
+
+            <div class="gallery">
+
+                <div class="photo-stack" aria-label="Childhood photo stack" role="button" tabindex="0">
+                    <img src="photos/IMG_20251228_222415.jpg" data-caption="Our tiny versions 🥹" alt="Childhood memory">
+                    <img src="photos/IMG_20251229_213630.jpg" data-caption="A little childhood moment" alt="Childhood memory 2">
+                    <img src="photos/20151111_125248.jpg" data-caption="Growing up together" alt="Childhood memory 3">
+                    <img src="photos/IMG20251228220327.jpg" data-caption="The good old days" alt="Childhood memory 4">
+                    <img src="photos/IMG20251228220155.jpg" data-caption="A memory to keep forever" alt="Childhood memory 5">
+                    <span class="stack-caption">Our tiny versions 🥹</span>
+                    <span class="stack-hint">Click to flip ♡</span>
+                </div>
+
+                <div class="photo-stack" aria-label="Sisters photo stack" role="button" tabindex="0">
+                    <img src="photos/IMG20251207121333.jpg" data-caption="A picture full of memories" alt="Sisters together">
+                    <img src="photos/IMG20251208153629.jpg" data-caption="Sister moments" alt="Sisters memory 2">
+                    <img src="photos/1754383394838.jpg" data-caption="Always a team" alt="Sisters memory 3">
+                    <img src="photos/IMG-20251218-WA0019.jpg" data-caption="Two peas in a pod" alt="Sisters memory 4">
+                    <img src="photos/IMG-20251224-WA0038.jpg" data-caption="One more memory together" alt="Sisters memory 5">
+                    <span class="stack-caption">A picture full of memories</span>
+                    <span class="stack-hint">Click to flip ♡</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 4: MORE MEMORIES -->
+
+    <div class="page">
+        <div class="page-content">
+            <h2>Little Moments, Big Memories</h2>
+            <p>
+                Some pictures don't need long captions.
+                One look at them and a whole memory comes back.
+            </p>
+            <p>
+                These are the moments I want to keep
+                close, even as life keeps moving forward.
+            </p>
+
+            <div class="gallery">
+
+                <div class="photo-stack" aria-label="Special memory photo stack" role="button" tabindex="0">
+                    <img src="photos/IMG-20260621-WA0004.jpg" data-caption="A day to remember" alt="Special memory">
+                    <img src="photos/WhatsApp Image 2026-12-08 at 15.12.12.jpeg" data-caption="A moment worth keeping" alt="Special memory 2">
+                    <img src="photos/WhatsApp Image 2026-12-08 at 15.23.25.jpeg" data-caption="A little happiness" alt="Special memory 3">
+                    <img src="photos/WhatsApp Image 2026-12-08 at 15.26.40.jpeg" data-caption="One for the memories" alt="Special memory 4">
+                    <img src="photos/WhatsApp Image 2026-12-08 at 15.36.51.jpeg" data-caption="A beautiful day" alt="Special memory 5">
+                    <span class="stack-caption">A day to remember</span>
+                    <span class="stack-hint">Click to flip ♡</span>
+                </div>
+
+                <div class="photo-stack" aria-label="Favourite moments photo stack" role="button" tabindex="0">
+                    <img src="photos/WhatsApp Image 2026-12-08 at 15.10.45.jpeg" data-caption="One of our favourite moments" alt="Sisters memory">
+                    <img src="photos/WhatsApp Image 2026-12-08 at 15.12.38.jpeg" data-caption="Favourite sister memory" alt="Sisters memory 2">
+                    <img src="photos/WhatsApp Image 2026-12-08 at 15.26.40.jpeg" data-caption="A moment full of smiles" alt="Sisters memory 3">
+                    <img src="photos/WhatsApp Image 2026-12-08 at 15.36.20.jpeg" data-caption="Together is our favourite place" alt="Sisters memory 4">
+                    <img src="photos/WhatsApp Image 2026-12-08 at 15.10.45.jpeg" data-caption="More memories to come" alt="Sisters memory 5">
+                    <span class="stack-caption">One of our favourite moments</span>
+                    <span class="stack-hint">Click to flip ♡</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 5: FIGHTS -->
+
+    <div class="page">
+        <div class="page-content">
+            <h2>The Sister Fight Club 😂</h2>
+            <div class="decor">🥊</div>
+            <p>
+                We deserve an award for the number of
+                unnecessary arguments we've had.
+            </p>
+            <p>
+                One minute everything is peaceful,
+                and the next minute we're debating
+                something absolutely ridiculous.
+            </p>
+            <p>
+                And somehow, we both always believe
+                we're the one who's right.
+                Our arguments deserve their own TV show!
+            </p>
+        </div>
+    </div>
+
+    <!-- PAGE 6: IRRITATING -->
+
+    <div class="page">
+        <div class="page-content">
+            <h2>Your Personal Headache 😌</h2>
+            <div class="decor">😈</div>
+            <p>
+                I have a very important responsibility
+                as your younger sister: making sure
+                you never experience a boring day.
+            </p>
+            <p>
+                Disturbing you when you're busy,
+                teasing you when you're annoyed
+                and asking unnecessary questions...
+                I take this job very seriously.
+            </p>
+            <p>
+                My services are permanent and non-refundable!
+                You're welcome, Devs. 😂
+            </p>
+        </div>
+    </div>
+
+    <!-- PAGE 7: HEIGHT -->
+
+    <div class="page">
+        <div class="page-content">
+            <h2>The Height Competition 🤭</h2>
+            <div class="decor">📏</div>
+            <p>
+                Now let's discuss something VERY important.
+                You're the elder sister, but I'm the taller one!
+            </p>
+            <p>
+                Imagine being older and still having
+                to look up to your younger sister's
+                height achievements. 😂
+            </p>
+            <p>
+                You may have the seniority,
+                but I've clearly won the height department.
+                Sorry, Potti! 💜
+            </p>
+            <p>
+                You'll always be my big sister.
+                Just not the bigger one! 😭
+            </p>
+        </div>
+    </div>
+
+    <!-- PAGE 8: GROWING UP -->
+
+    <div class="page">
+        <div class="page-content">
+            <h2>Look How Far We've Come</h2>
+            <div class="decor">🌙</div>
+            <p>
+                It's funny how we went from being two little
+                girls sharing everyday moments to growing
+                into our own people with different dreams.
+            </p>
+            <p>
+                There are so many things I still want us to do,
+                places to visit, pictures to take
+                and stories to collect.
+            </p>
+            <p>
+                I hope the future gives us even more
+                reasons to look back and smile.
+            </p>
+        </div>
+    </div>
+
+    <!-- PAGE 9: LETTER -->
+
+    <div class="page">
+        <div class="page-content">
+            <h2>Something I Don't Say Enough 💌</h2>
+
+            <div class="letter">
+                <p>Dear Pagal,</p>
+
+                <p>
+                    Having an elder sister means having someone
+                    who has been part of my life for as long
+                    as I can remember. I'm genuinely grateful
+                    that it's you.
+                </p>
+
+                <p>
+                    Thank you for all the little things you do,
+                    for the memories we've made and for being
+                    someone I can share so many parts of my life with.
+                </p>
+
+                <p>
+                    I know I don't always make it easy.
+                    I can be stubborn, annoying and sometimes
+                    a little too dramatic. But I hope you know
+                    that I admire and appreciate you.
+                </p>
+
+                <p>
+                    I wish you confidence when things get difficult,
+                    courage to chase every dream and countless
+                    reasons to be happy.
+                </p>
+
+                <p>Happy Birthday, Vagdevi Akka! 💜</p>
+
+                <div class="signature">
+                    With love,<br>
+                    Your little troublemaker,<br>
+                    Rubs ♡
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 10: WISHES -->
+
+    <div class="page">
+        <div class="page-content">
+            <h2>Happy Birthday, Devs!</h2>
+            <div class="decor">🎂 💜 🎉</div>
+            <p>
+                May this new chapter bring you exciting opportunities,
+                beautiful surprises, genuine happiness
+                and everything you've been wishing for.
+            </p>
+            <p>
+                I hope you always find reasons to smile,
+                people who appreciate you
+                and dreams that make you excited to wake up.
+            </p>
+            <p>
+                Today is your day.
+                Enjoy every little bit of it!
+            </p>
+        </div>
+    </div>
+
+    <!-- PAGE 11: FINAL SURPRISE -->
+
+    <div class="page cover">
+        <div class="page-content">
+            <h2>One Last Surprise...</h2>
+            <div class="decor">💜 ✨ 💜</div>
+
+            <p>
+                I have one final thing to tell you.
+                Click below!
+            </p>
+
+            <button class="surprise-btn" onclick="birthdaySurprise()">
+                Open Your Surprise ♡
+            </button>
+
+            <div id="surpriseMessage">
+                <h2>Here's My Promise ♡</h2>
+
+                <p>
+                    I'll keep stealing your peace,
+                    borrowing your things,
+                    annoying you at the worst possible times
+                    and competing with you over absolutely nothing.
+                </p>
+
+                <p>
+                    But whenever you need me,
+                    you'll always have me by your side.
+                </p>
+
+                <p>
+                    I'm so glad I get to be your little sister.
+                    And no, you cannot return me! 😂
+                </p>
+
+                <h2>Love You, Devs! 💜</h2>
+                <p>From Rubs, with love ♡</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+</div>
+
+<!-- Navigation -->
+
+<div class="controls">
+    <button id="prevBtn" onclick="previousPage()">
+        ← PREVIOUS
+    </button>
+
+    <span id="pageNumber">Page 1 of 11</span>
+
+    <button id="nextBtn" onclick="nextPage()">
+        TURN PAGE →
+    </button>
+</div>
+
+<div class="footer">
+    A little website, a lifetime of sisterhood 💜
+    <br>
+    Created with love by Rubs ♡
+</div>
+
+<script>
+
+/* Book page turning */
+
+const pages = Array.from(document.querySelectorAll(".page"));
+
+let currentPage = 0;
+
+const pageNumber = document.getElementById("pageNumber");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+pages.forEach((page, index) => {
+    page.style.zIndex = pages.length - index;
+});
+
+function updateBook() {
+    pageNumber.textContent =
+        `Page ${currentPage + 1} of ${pages.length}`;
+
+    prevBtn.disabled = currentPage === 0;
+    nextBtn.disabled = currentPage === pages.length - 1;
+}
+
+function nextPage() {
+    if (currentPage < pages.length - 1) {
+        pages[currentPage].classList.add("turned");
+        currentPage++;
+        updateBook();
+    }
+}
+
+function previousPage() {
+    if (currentPage > 0) {
+        currentPage--;
+        pages[currentPage].classList.remove("turned");
+        updateBook();
+    }
+}
+
+updateBook();
+
+/* Floating purple hearts */
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize =
+        (15 + Math.random() * 22) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+}
+
+setInterval(createHeart, 650);
+
+/* Flip through each mini photo stack */
+
+function flipPhotoStack(stack) {
+    const photos = Array.from(stack.querySelectorAll("img"));
+
+    if (photos.length < 2) return;
+
+    const frontPhoto = photos[0];
+
+    frontPhoto.classList.add("fly-away");
+
+    setTimeout(() => {
+        frontPhoto.classList.remove("fly-away");
+
+        stack.insertBefore(
+            frontPhoto,
+            stack.querySelector(".stack-caption")
+        );
+
+        const newFrontPhoto = stack.querySelector("img");
+
+        stack.querySelector(".stack-caption").textContent =
+            newFrontPhoto.dataset.caption || newFrontPhoto.alt;
+
+    }, 300);
+}
+
+document.querySelectorAll(".photo-stack").forEach(stack => {
+    stack.addEventListener("click", () => flipPhotoStack(stack));
+
+    stack.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            flipPhotoStack(stack);
+        }
+    });
+});
+
+/* Final surprise */
+
+function birthdaySurprise() {
+    const message =
+        document.getElementById("surpriseMessage");
+
+    message.style.display = "block";
+
+    for (let i = 0; i < 30; i++) {
+        createHeart();
+    }
+}
+
+</script>
+
+</body>
+</html>
